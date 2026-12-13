@@ -4,3 +4,8 @@ raw_notes/
 *.opus
 *.ogg
 *.m4a
+
+# Full provider transcripts stay local (see README: Consent and licence)
+results/*.jsonl
+results/script_fixed/
+raw_named/
