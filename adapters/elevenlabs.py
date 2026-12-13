@@ -12,7 +12,7 @@ Usage:
 Env (all optional except the key):
     ELEVENLABS_MODEL                 default scribe_v2
     ELEVENLABS_LANGUAGE              default "urd"; set to "" to let Scribe auto-detect
-    ELEVENLABS_USD_PER_AUDIO_HOUR    default 0.22 (see note on USD_PER_AUDIO_HOUR)
+    ELEVENLABS_USD_PER_AUDIO_HOUR    default 0.20
 """
 from __future__ import annotations
 
@@ -28,10 +28,9 @@ import requests  # pip install requests
 URL = "https://api.elevenlabs.io/v1/speech-to-text"
 MODEL = os.environ.get("ELEVENLABS_MODEL", "scribe_v2")
 LANGUAGE = os.environ.get("ELEVENLABS_LANGUAGE", "urd")
-# NOT VERIFIED: sources disagreed on 12 Dec 2026 (elevenlabs.io/pricing/api snapshot
-# said $0.20/h, third-party summaries from Oct-Nov 2026 said $0.22/h). Check the
-# pricing page before publishing and set ELEVENLABS_USD_PER_AUDIO_HOUR.
-USD_PER_AUDIO_HOUR = float(os.environ.get("ELEVENLABS_USD_PER_AUDIO_HOUR", "0.22"))
+# elevenlabs.io/pricing/api, read 13 Dec 2026: Scribe v2 batch $0.20 per hour of audio,
+# billed per second (Scribe v2 Realtime is $0.22/h; keyterm prompting +$0.05/h, not used here).
+USD_PER_AUDIO_HOUR = float(os.environ.get("ELEVENLABS_USD_PER_AUDIO_HOUR", "0.20"))
 TIMEOUT_S = 120
 
 

@@ -14,11 +14,12 @@ Run on 13 Dec 2026: 15 lines, 1 speaker, 49.5 s of audio, 0 failed requests.
 
 | Provider and model | WER raw (%) | WER normalised (%) | Critical words hit | Negations hit | Median latency (s) | Cost (PKR per min) | Worst miss (reference vs transcript) |
 |---|---|---|---|---|---|---|---|
-| Soniox stt-rt-v6 | 9.2 | 9.2 | 39 of 40 | 7 of 7 | 0.48 | pending | جی گیارہ ٹو (G-11/2) vs جی 112 |
-| OpenAI gpt-4o-transcribe | 6.3 | 6.3 | 38 of 40 | 7 of 7 | 0.87 | pending | 42 vs فورٹی ٹو (heard right, written as English words in Urdu letters) |
-| ElevenLabs scribe_v2 | 47.9 | 47.9 | 27 of 40 | 2 of 7 | 1.15 | pending | بدھ کو نہیں vs دکانیں (the negation is lost) |
-| Gemini gemini-3.5-flash-lite | 73.9 | 73.9 | 25 of 40 | 2 of 7 | 1.38 | pending | کل نہیں، پرسوں vs kal nahi parso (Roman Urdu) |
+| Soniox stt-rt-v6 | 9.2 | 9.2 | 39 of 40 | 7 of 7 | 0.48 | 0.55 | جی گیارہ ٹو (G-11/2) vs جی 112 |
+| OpenAI gpt-4o-transcribe | 6.3 | 6.3 | 38 of 40 | 7 of 7 | 0.87 | 2.12 | 42 vs فورٹی ٹو (heard right, written as English words in Urdu letters) |
+| ElevenLabs scribe_v2 | 47.9 | 47.9 | 27 of 40 | 2 of 7 | 1.15 | 0.92 | بدھ کو نہیں vs دکانیں (the negation is lost) |
+| Gemini gemini-3.5-flash-lite | 73.9 | 73.9 | 25 of 40 | 2 of 7 | 1.38 | 0.42 | کل نہیں، پرسوں vs kal nahi parso (Roman Urdu) |
 
+- Cost uses list prices from the providers' pricing pages (Soniox real-time $0.12 per audio hour, 12 Dec 2026; the rest read 13 Dec 2026: ElevenLabs Scribe v2 $0.20 per audio hour; OpenAI gpt-4o-transcribe $6 per 1M audio tokens in, $2.50 text in, $10 out; Gemini 3.5 Flash-Lite $0.30 per 1M tokens in, $2.50 out) and 276.65 PKR per USD (interbank, 13 Dec 2026). OpenAI and Gemini bill by token, so their cost is computed from the token counts each request reported.
 - Latency is from the end of the audio to the final transcript. Soniox streams the audio while it plays; the other three receive the whole clip after it ends, so their figure includes the upload.
 - ElevenLabs (with the language set to Urdu) wrote 5 of 15 lines partly or wholly in Devanagari. Gemini (prompted for Urdu script) wrote 10 of 15 in Roman Urdu or Devanagari. Those words count as misses: an agent matching Urdu-script words would not see them.
 

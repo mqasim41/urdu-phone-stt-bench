@@ -14,8 +14,8 @@ Usage:
 
 Env (all optional except the key):
     GEMINI_STT_MODEL           default gemini-3.5-flash-lite (same as domesticworks)
-    GEMINI_USD_PER_M_INPUT     default 0.30 (see note below)
-    GEMINI_USD_PER_M_OUTPUT    default 0.30 (see note below)
+    GEMINI_USD_PER_M_INPUT     default 0.30
+    GEMINI_USD_PER_M_OUTPUT    default 2.50
 """
 from __future__ import annotations
 
@@ -30,12 +30,11 @@ from google import genai  # pip install google-genai
 from google.genai import types
 
 MODEL = os.environ.get("GEMINI_STT_MODEL", "gemini-3.5-flash-lite")
-# NOT VERIFIED: on 12 Dec 2026 OpenRouter/Vercel listed $0.30 per 1M input tokens
-# (audio included) for 3.5 Flash-Lite; Google's own page couldn't be read cleanly,
-# and no reliable OUTPUT price was found. Check ai.google.dev/gemini-api/docs/pricing
-# and set both env vars before publishing the cost column.
+# ai.google.dev/gemini-api/docs/pricing (Standard paid tier), read 13 Dec 2026, USD per 1M
+# tokens for gemini-3.5-flash-lite: input $0.30 (text/image/video/audio), output $2.50
+# including thinking tokens.
 USD_PER_M_INPUT = float(os.environ.get("GEMINI_USD_PER_M_INPUT", "0.30"))
-USD_PER_M_OUTPUT = float(os.environ.get("GEMINI_USD_PER_M_OUTPUT", "0.30"))
+USD_PER_M_OUTPUT = float(os.environ.get("GEMINI_USD_PER_M_OUTPUT", "2.50"))
 
 PROMPT = (
     "Transcribe this phone-call audio exactly as spoken. The speaker talks Urdu, "
