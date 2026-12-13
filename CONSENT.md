@@ -5,6 +5,6 @@ Audio and reference text: CC BY 4.0. Code: MIT (see LICENSE).
 
 | Speaker id | Written OK on | Notes (age band, gender, city: optional, only if they agreed) |
 |---|---|---|
-| qasim | | |
+| qasim | 2026-12-13 | |
 | s2 | | |
 | s3 | | |
